@@ -1,0 +1,533 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSmart AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }body {
+  background: linear-gradient(-45deg, #06142e, #0b1d3a, #0f2f52, #02101f);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.glass {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+nav h1 {
+  color: #28f7d8;
+  font-size: 30px;
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+nav ul li {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav ul li:hover {
+  color: #28f7d8;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-box {
+  width: 350px;
+  padding: 35px;
+  text-align: center;
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #28f7d8;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(to right, #1cefff, #57a7ff);
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.02);
+}
+
+.hidden {
+  display: none;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.card {
+  padding: 25px;
+}
+
+.card h3 {
+  color: #28f7d8;
+  margin-bottom: 10px;
+}
+
+.big-number {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.section {
+  padding: 25px;
+}
+
+.section h2 {
+  margin-bottom: 15px;
+  color: #28f7d8;
+}
+
+.analysis {
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.warning {
+  background: rgba(255,0,0,0.15);
+  border: 1px solid rgba(255,0,0,0.4);
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 15px;
+}
+
+.recommendation {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid #28f7d8;
+}
+
+.chatbox {
+  margin-top: 30px;
+  padding: 25px;
+}
+
+.chat-messages {
+  height: 220px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding: 10px;
+}
+
+.message {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.user {
+  background: rgba(0,255,255,0.15);
+}
+
+.bot {
+  background: rgba(255,255,255,0.08);
+}
+
+.avatar-box {
+  margin-top: 30px;
+  text-align: center;
+  padding: 30px;
+}
+
+.avatar {
+  font-size: 80px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.about {
+  margin-top: 30px;
+  padding: 25px;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  opacity: 0.7;
+}
+
+@media(max-width:768px){
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+  </style>
+</head>
+<body>  <!-- LOGIN PAGE -->  <div class="login-page" id="loginPage">
+    <div class="login-box glass">
+      <h2>EcoSmart AI 🌍</h2>
+      <p>Track. Analyze. Reduce.</p><input type="email" placeholder="Enter Email">
+  <input type="password" placeholder="Enter Password">
+
+  <button onclick="login()">Login</button>
+</div>
+
+  </div>  <!-- MAIN WEBSITE -->  <div class="container hidden" id="mainWebsite"><!-- NAVBAR -->
+<nav class="glass">
+  <h1>EcoSmart AI</h1>
+
+  <ul>
+    <li>Home</li>
+    <li>Calculator</li>
+    <li>AI Chat</li>
+    <li>Analysis</li>
+    <li>About</li>
+    <li onclick="logout()">Logout</li>
+  </ul>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+  <div class="card glass">
+    <h3>🌍 Carbon Footprint</h3>
+    <div class="big-number" id="carbonOutput">0.000</div>
+    <p>kg CO₂ / hr</p>
+  </div>
+
+  <div class="card glass">
+    <h3>⚡ Energy Usage</h3>
+    <div class="big-number" id="energyOutput">0.000</div>
+    <p>kWh / hr</p>
+  </div>
+
+  <div class="card glass">
+    <h3>💰 Operational Cost</h3>
+    <div class="big-number" id="costOutput">₹0</div>
+    <p>Estimated Cost</p>
+  </div>
+
+  <div class="card glass">
+    <h3>🌱 Sustainability Score</h3>
+    <div class="big-number" id="scoreOutput">100</div>
+    <p>Eco Score</p>
+  </div>
+
+</div>
+
+<!-- CALCULATOR -->
+<div class="calculator">
+
+  <div class="section glass">
+    <h2>🚗 Vehicle Usage</h2>
+
+    <select id="vehicleType">
+      <option>Bike</option>
+      <option>Car</option>
+      <option>Bus</option>
+      <option>Train</option>
+    </select>
+
+    <input type="number" id="distance" placeholder="Distance Travelled (km)">
+  </div>
+
+  <div class="section glass">
+    <h2>🍔 Food Consumption</h2>
+
+    <select id="foodType">
+      <option>Vegetarian</option>
+      <option>Non-Vegetarian</option>
+      <option>Vegan</option>
+    </select>
+
+    <input type="number" id="foodMeals" placeholder="Meals per day">
+  </div>
+
+  <div class="section glass">
+    <h2>💡 Electricity Usage</h2>
+
+    <input type="number" id="electricity" placeholder="Electricity Units Used">
+
+    <input type="number" id="hours" placeholder="Hours Used">
+  </div>
+
+  <div class="section glass">
+    <h2>🏠 Lifestyle</h2>
+
+    <input type="number" id="shopping" placeholder="Shopping Frequency / month">
+
+    <input type="number" id="streaming" placeholder="Streaming Hours">
+  </div>
+
+  <div class="section glass">
+    <h2>⚡ Smart Energy Controls</h2>
+
+    <label><input type="checkbox" id="led"> LED Lighting</label><br><br>
+
+    <label><input type="checkbox" id="daylight"> Natural Daylight</label><br><br>
+
+    <label><input type="checkbox" id="occupied"> Room Occupied</label>
+
+    <button onclick="calculateCarbon()">Perform Smart Analysis</button>
+  </div>
+
+  <div class="section glass">
+    <h2>🏆 Eco Challenge</h2>
+
+    <p>✅ Use public transport 3 days</p>
+    <p>✅ Reduce electricity by 10%</p>
+    <p>✅ Plastic free challenge</p>
+
+    <button>Claim Green Badge</button>
+  </div>
+
+</div>
+
+<!-- SMART ANALYSIS -->
+<div class="analysis glass">
+  <h2>🤖 AI Smart Analysis</h2>
+
+  <div class="warning" id="warningBox">
+    <h3>⚠ Energy Waste Detected</h3>
+    <p>Artificial lighting active during daylight.</p>
+    <p>Wasted Energy: 0.018 kWh/hr</p>
+    <p>Financial Loss: ₹0.15/hr</p>
+  </div>
+
+  <div class="recommendation">
+    <h3>🌱 Smart Recommendation</h3>
+    <p id="recommendText">
+      Leverage natural light to reduce electricity usage and lower emissions.
+    </p>
+
+    <button>Execute Auto Optimization</button>
+  </div>
+</div>
+
+<!-- AI CHAT -->
+<div class="chatbox glass">
+  <h2>💬 AI Eco Chat Assistant</h2>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot">
+      Hello 👋 I am your EcoSmart AI Assistant.
+    </div>
+  </div>
+
+  <input type="text" id="chatInput" placeholder="Ask about sustainability...">
+
+  <button onclick="sendMessage()">Send Message</button>
+</div>
+
+<!-- AVATAR -->
+<div class="avatar-box glass">
+  <h2>🌱 Eco Avatar</h2>
+
+  <div class="avatar" id="avatar">🌿</div>
+
+  <p id="avatarText">Your environment is healthy and sustainable.</p>
+</div>
+
+<!-- ABOUT -->
+<div class="about glass">
+  <h2>📘 About EcoSmart AI</h2>
+
+  <p>
+    EcoSmart AI is an intelligent sustainability platform that helps users understand how their daily activities contribute to carbon emissions.
+  </p>
+
+  <br>
+
+  <p>
+    The platform analyzes transportation, electricity usage, food habits, and lifestyle activities to generate AI-based insights and personalized eco-friendly recommendations.
+  </p>
+
+  <br>
+
+  <p>
+    🌍 SDG Goals Supported:
+    Climate Action, Affordable & Clean Energy, Responsible Consumption.
+  </p>
+</div>
+
+<footer>
+  EcoSmart AI © 2026 | Built for Sustainable Future 🌍
+</footer>
+
+  </div>  <script>
+
+    function login() {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('mainWebsite').classList.remove('hidden');
+    }
+
+    function logout() {
+      document.getElementById('mainWebsite').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+    }
+
+    function calculateCarbon() {
+
+      let distance = parseFloat(document.getElementById('distance').value) || 0;
+      let electricity = parseFloat(document.getElementById('electricity').value) || 0;
+      let shopping = parseFloat(document.getElementById('shopping').value) || 0;
+      let streaming = parseFloat(document.getElementById('streaming').value) || 0;
+      let foodMeals = parseFloat(document.getElementById('foodMeals').value) || 0;
+
+      let carbon = (distance * 0.12) + (electricity * 0.5) + (shopping * 0.2) + (streaming * 0.05) + (foodMeals * 0.3);
+
+      let energy = electricity * 0.8;
+
+      let cost = electricity * 8;
+
+      let score = Math.max(0, 100 - carbon).toFixed(0);
+
+      document.getElementById('carbonOutput').innerHTML = carbon.toFixed(3);
+      document.getElementById('energyOutput').innerHTML = energy.toFixed(3);
+      document.getElementById('costOutput').innerHTML = '₹' + cost.toFixed(0);
+      document.getElementById('scoreOutput').innerHTML = score;
+
+      if(carbon > 30){
+        document.getElementById('avatar').innerHTML = '🥀';
+        document.getElementById('avatarText').innerHTML = 'High emissions detected. Improve sustainability habits.';
+      }
+      else {
+        document.getElementById('avatar').innerHTML = '🌿';
+        document.getElementById('avatarText').innerHTML = 'Your environment is healthy and sustainable.';
+      }
+
+      let led = document.getElementById('led').checked;
+      let daylight = document.getElementById('daylight').checked;
+
+      if(led && daylight){
+        document.getElementById('recommendText').innerHTML = 'Artificial lighting is active during daylight. Turn off LED lights to save energy.';
+      }
+      else {
+        document.getElementById('recommendText').innerHTML = 'Excellent energy optimization detected.';
+      }
+
+    }
+
+    function sendMessage() {
+
+      let input = document.getElementById('chatInput');
+      let message = input.value;
+
+      if(message.trim() === '') return;
+
+      let chatMessages = document.getElementById('chatMessages');
+
+      let userMessage = document.createElement('div');
+      userMessage.className = 'message user';
+      userMessage.innerHTML = message;
+      chatMessages.appendChild(userMessage);
+
+      let botMessage = document.createElement('div');
+      botMessage.className = 'message bot';
+
+      let response = 'Reduce electricity usage and prefer sustainable transport for lower emissions 🌱';
+
+      if(message.toLowerCase().includes('electricity')) {
+        response = 'Use LED lights and switch off appliances when not in use.';
+      }
+
+      if(message.toLowerCase().includes('transport')) {
+        response = 'Public transport and cycling can significantly reduce your carbon footprint.';
+      }
+
+      if(message.toLowerCase().includes('food')) {
+        response = 'Reducing packaged food and consuming local produce helps sustainability.';
+      }
+
+      botMessage.innerHTML = response;
+      chatMessages.appendChild(botMessage);
+
+      input.value = '';
+
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+  </script></body>
+</html>
